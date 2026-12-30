@@ -4,19 +4,75 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  /** Fecha AAAA-MM-DD: marca la página como artículo del blog. */
+  published?: string;
 }
 
-const { title, description = 'Talleres AutoMarcos - Tu taller mecánico de confianza en Mallorca. Mecánica general, electricidad, frenos, neumáticos, ITV y más.' } = Astro.props;
+const { title, description = 'Talleres AutoMarcos - Tu taller mecánico de confianza en Mallorca. Mecánica general, electricidad, frenos, neumáticos, ITV y más.', published } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || base;
 
 const navLinks = [
-  { href: `${base}`, label: 'Inicio' },
-  { href: `${base}/servicios`, label: 'Servicios' },
-  { href: `${base}/galeria`, label: 'Galería' },
-  { href: `${base}/blog`, label: 'Blog' },
-  { href: `${base}/contacto`, label: 'Contacto' },
+  { href: `${base}/`, label: 'Inicio' },
+  { href: `${base}/servicios/`, label: 'Servicios' },
+  { href: `${base}/galeria/`, label: 'Galería' },
+  { href: `${base}/blog/`, label: 'Blog' },
+  { href: `${base}/contacto/`, label: 'Contacto' },
 ];
+
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
+const abs = (path: string) => new URL(`${base}${path}`, Astro.site).href;
+const businessId = `${abs('/')}#taller`;
+const schema: object[] = [
+  {
+    '@type': 'AutoRepair',
+    '@id': businessId,
+    name: 'Talleres AutoMarcos',
+    url: abs('/'),
+    image: abs('/og-image.jpg'),
+    telephone: '+34623942526',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Carrer de Sant Joaquim, 25',
+      postalCode: '07010',
+      addressLocality: 'Palma',
+      addressRegion: 'Illes Balears',
+      addressCountry: 'ES',
+    },
+    hasMap: 'https://maps.app.goo.gl/4Fd3KeykpeViNSjf7',
+    areaServed: 'Mallorca',
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '09:00',
+      closes: '16:00',
+    },
+    sameAs: ['https://www.instagram.com/talleres_automarcos'],
+  },
+];
+if (published) {
+  const headline = title.replace(/ \| AutoMarcos$/, '');
+  schema.push(
+    {
+      '@type': 'BlogPosting',
+      headline,
+      description,
+      datePublished: published,
+      mainEntityOfPage: canonical,
+      image: abs('/og-image.jpg'),
+      author: { '@id': businessId },
+      publisher: { '@id': businessId },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: abs('/') },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: abs('/blog/') },
+        { '@type': 'ListItem', position: 3, name: headline, item: canonical },
+      ],
+    },
+  );
+}
 
 function isActive(href: string) {
   const normalizedCurrent = currentPath.replace(/\/$/, '');
@@ -36,9 +92,14 @@ function isActive(href: string) {
     <meta name="author" content="Talleres AutoMarcos" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Talleres AutoMarcos" />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
     <meta property="og:locale" content="es_ES" />
-    <meta property="og:image" content={`https://onejensen.github.io${base}/og-image.jpg`} />
+    <meta property="og:image" content={abs('/og-image.jpg')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schema })} />
     <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,10 +174,10 @@ function isActive(href: string) {
         <div style="display:flex;flex-direction:column;gap:24px;">
           <h4 style="color:#fff;font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;font-size:0.75rem;">Servicios</h4>
           <ul style="display:flex;flex-direction:column;gap:12px;color:rgba(255,255,255,0.5);list-style:none;padding:0;margin:0;">
-            <li><a style="color:inherit;text-decoration:none;" href={`${base}/servicios`}>Mecánica General</a></li>
-            <li><a style="color:inherit;text-decoration:none;" href={`${base}/servicios`}>Electricidad del Automóvil</a></li>
-            <li><a style="color:inherit;text-decoration:none;" href={`${base}/servicios`}>Mantenimiento Preventivo</a></li>
-            <li><a style="color:inherit;text-decoration:none;" href={`${base}/servicios`}>Inspección ITV</a></li>
+            <li><a style="color:inherit;text-decoration:none;" href={`${base}/servicios/`}>Mecánica General</a></li>
+            <li><a style="color:inherit;text-decoration:none;" href={`${base}/servicios/`}>Electricidad del Automóvil</a></li>
+            <li><a style="color:inherit;text-decoration:none;" href={`${base}/servicios/`}>Mantenimiento Preventivo</a></li>
+            <li><a style="color:inherit;text-decoration:none;" href={`${base}/servicios/`}>Inspección ITV</a></li>
           </ul>
         </div>
         <div style="display:flex;flex-direction:column;gap:24px;">

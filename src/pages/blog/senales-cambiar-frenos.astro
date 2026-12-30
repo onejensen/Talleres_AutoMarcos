@@ -3,10 +3,10 @@ import Layout from '../../layouts/Layout.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<Layout title="5 señales de que necesitas cambiar los frenos - Talleres AutoMarcos" description="Aprende a identificar las 5 señales principales que indican que es hora de cambiar los frenos de tu coche. Tu seguridad es lo primero.">
+<Layout title="5 señales de que necesitas cambiar los frenos | AutoMarcos" published="2026-03-01" description="Aprende a identificar las 5 señales principales que indican que es hora de cambiar los frenos de tu coche. Tu seguridad es lo primero.">
   <article style="padding:120px 0 96px;background:#080808;">
     <div style="max-width:768px;margin:0 auto;padding:0 16px;">
-      <a href={`${base}/blog`} style="display:inline-flex;align-items:center;gap:8px;color:#F5A623;text-decoration:none;margin-bottom:32px;font-size:0.9rem;font-family:'Oswald',sans-serif;text-transform:uppercase;">
+      <a href={`${base}/blog/`} style="display:inline-flex;align-items:center;gap:8px;color:#F5A623;text-decoration:none;margin-bottom:32px;font-size:0.9rem;font-family:'Oswald',sans-serif;text-transform:uppercase;">
         <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
         Volver al blog
       </a>
@@ -17,7 +17,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span style="font-size:0.75rem;color:#6b7280;">1 de marzo de 2026</span>
         </div>
         <h1 style="font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700;color:#fff;margin-bottom:24px;">5 señales de que necesitas cambiar los frenos de tu coche</h1>
-        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=900&q=80" alt="Sistema de frenos del coche" style="width:100%;border-radius:8px;aspect-ratio:16/9;object-fit:cover;" />
+        <img src={`${base}/galeria/frenos.jpg`} alt="Sistema de frenos del coche" style="width:100%;border-radius:8px;aspect-ratio:16/9;object-fit:cover;" />
       </div>
 
       <div style="color:#d1d5db;line-height:1.8;font-size:1rem;">
