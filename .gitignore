@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Fotos con matrículas visibles: nunca en public/ ni en el repositorio (es público)
+galeria-originales/
+public/galeria/_originales/
+public/galeria/_preview_*
